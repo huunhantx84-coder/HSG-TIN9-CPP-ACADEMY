@@ -1,155 +1,180 @@
 <!doctype html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10141e"><title>Bài 08 · Khối lượng các lô hàng</title><style>:root{color-scheme:dark;--bg:#10141e;--panel:#191f2c;--line:#30394d;--muted:#a5b2c9;--accent:#bfa5ff;--step:#bfa5ff}*{box-sizing:border-box}body{margin:0;background:#090d15;color:#edf1f8;font-family:"Segoe UI",Arial,sans-serif}.viewport{height:100dvh;display:grid;place-items:center;padding:10px}.lesson{container-type:inline-size;width:min(calc(100vw - 20px),calc((100dvh - 20px)*16/9));aspect-ratio:16/9;background:var(--bg);border:1px solid #293246;border-radius:1.2vw;padding:1.5vw 1.7vw .9vw;display:flex;flex-direction:column;gap:1cqw;overflow:hidden}header{display:flex;align-items:center;justify-content:space-between;gap:1cqw;flex-shrink:0}.eyebrow{font-size:.74cqw;letter-spacing:.12em;color:#baa6e4;font-weight:700}h1{font-size:2.3cqw;letter-spacing:-.045em;line-height:1.2;margin:.45cqw 0 .4cqw;max-width:68cqw}header p{font-size:.87cqw;color:var(--muted);margin:0;line-height:1.4;max-width:68cqw}.controls{display:flex;flex-direction:column;gap:.65cqw;align-items:flex-end;flex-shrink:0}.controls>span{font-size:.73cqw;color:#bcc9de}.controls>div{display:flex;gap:.6cqw}button{font:700 .95cqw "Segoe UI",Arial,sans-serif;border-radius:.5cqw;border:1px solid #4a526a;padding:.75cqw 1.1cqw;background:#273145;color:#e9edf8;cursor:pointer}button:first-child{background:#bfa5ff;color:#1d1235;border-color:#bfa5ff;min-width:8.8cqw}button:disabled{opacity:.45;cursor:default}button:focus-visible{outline:3px solid white;outline-offset:3px}.workspace{display:grid;grid-template-columns:1.03fr 1fr 1.04fr;gap:.9cqw;flex:1;min-height:0}.panel{display:flex;flex-direction:column;min-width:0;min-height:0;border:1px solid var(--line);background:var(--panel);border-radius:.8cqw;overflow:hidden}h2{display:flex;align-items:center;gap:.6cqw;margin:0;border-bottom:1px solid var(--line);min-height:3.25cqw;padding:0 .9cqw;font-size:1cqw;letter-spacing:-.015em;flex-shrink:0}h2>span{font:.73cqw Consolas,monospace;color:#8f9eb8;border:1px solid #3c4860;padding:.25cqw .3cqw;border-radius:.3cqw}.code{flex:1;min-height:0;overflow:auto;padding:.8cqw 0;font:var(--code-font,1cqw)/1.65 Consolas,"Liberation Mono",monospace}.code-line{display:flex;align-items:baseline;white-space:pre;min-height:1.65em;border-left:.2cqw solid transparent;padding:0 .7cqw 0 .3cqw}.code-line.active{border-color:var(--step);background:color-mix(in srgb,var(--step) 12%,transparent)}.line-no{color:#70819c;font-size:.69cqw;min-width:1.65cqw;text-align:right;margin-right:.65cqw;user-select:none}.code-line.active .line-no{color:var(--step)}.code-line code{font:inherit}.keyword{color:#c5a0f4}.literal{color:#a7d9b5}.numeric{color:#f1c08c}.focus{color:#fff;background:color-mix(in srgb,var(--step) 20%,transparent);outline:1px solid var(--step);border-radius:.2cqw}.caption{margin:.6cqw .85cqw .8cqw;background:#121a29;border:1px solid #354157;border-radius:.5cqw;padding:.75cqw;min-height:4.6cqw;flex-shrink:0}.caption>span{font-size:.64cqw;letter-spacing:.08em;color:var(--step);font-weight:700}.caption p{font-size:.88cqw;line-height:1.45;color:#c8d3e5;margin:.35cqw 0 0}.flow{flex:1;min-height:0;padding:.5cqw .3cqw 0;display:flex;justify-content:center}.flow svg{width:100%;height:100%}.flow-note{font-size:.65cqw;color:#9daec8;margin:.4cqw .7cqw .65cqw;text-align:center;line-height:1.35;min-height:1cqw}.flow-node{opacity:.28;transition:opacity .2s}.flow-node.active{opacity:1}.flow-node.active>path,.flow-node.active>rect{stroke-width:2.7}.flow-node text{text-anchor:middle;fill:#eaf0fb}.node-title{font-size:11px;font-weight:700;letter-spacing:.4px}.node-code{font:600 17px Consolas,monospace}.flow-edge{opacity:.35}.flow-edge.active{opacity:1;stroke:#c2abff}.edge-label{font-size:11px;font-weight:700;fill:#a5b6d0}.state{display:flex;flex-direction:column;gap:.55cqw;padding:.8cqw;flex:1;min-height:0;overflow:auto}.variables{display:flex;gap:.5cqw;flex-shrink:0}.variable{flex:1;background:#121a29;border:1px solid #35445b;border-radius:.45cqw;padding:.55cqw;text-align:center;min-width:0}.variable span{display:block;font-size:.68cqw;color:#9fb2d0}.variable strong{display:block;font:700 1.65cqw Consolas,monospace;color:#d8c5ff;margin-top:.3cqw;overflow-wrap:anywhere}.condition{display:flex;align-items:center;justify-content:space-between;gap:.35cqw;background:#141d2b;border:1px solid #354158;border-radius:.45cqw;padding:.55cqw;min-height:2.7cqw;flex-wrap:wrap;flex-shrink:0}.condition>span:first-child{font-size:.65cqw;color:#a7b8d1}.condition strong{font:600 1.1cqw Consolas,monospace;color:#f4cf85}.result{font-size:.75cqw;font-weight:700;white-space:nowrap;border-radius:.3cqw;padding:.3cqw .45cqw}.result.true{color:#91ebc2;background:#1d4034}.result.false{color:#ff9eb0;background:#452b37}.result.pending{color:#a2b5d1;background:#293449;font-size:.66cqw}.arrays{display:flex;flex-direction:column;gap:.65cqw;flex-shrink:0}.array-heading{display:flex;justify-content:space-between;gap:.5cqw;font-size:.7cqw;color:#bccbe0;margin:0 0 .35cqw}.array-note{font-size:.61cqw;color:#8da1c0}.array-grid{display:grid;grid-template-columns:repeat(var(--columns),minmax(0,1fr));gap:.3cqw}.array-cell{min-width:0;background:#121b29;border:1px solid #394962;border-radius:.35cqw;padding:.35cqw .1cqw;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:.2cqw;min-height:2.6cqw}.array-cell.current{border-color:var(--step);background:color-mix(in srgb,var(--step) 15%,#121b29)}.array-cell.changed{border-color:#72dfb4;background:#204033}.array-index{font:.62cqw Consolas,monospace;color:#8fa5c6}.array-value{font:700 1.24cqw Consolas,monospace;color:#e2eafa;overflow-wrap:anywhere}.compact .array-cell{min-height:1.85cqw;padding:.2cqw 0}.compact .array-index{font-size:.46cqw}.compact .array-value{font-size:.9cqw}.history-title{font-size:.77cqw;color:#b9c8de;font-weight:600;flex-shrink:0}.history{list-style:none;display:flex;flex-direction:column;gap:.3cqw;margin:0;padding:0;min-height:0;flex:1}.history li{display:flex;align-items:center;gap:.5cqw;min-height:1.6cqw;flex:1;padding:.4cqw .5cqw;background:#151f2e;border:1px solid #303e55;border-radius:.35cqw;font-size:.72cqw}.history-label{font-weight:700;color:#9eacd0;white-space:nowrap}.history-text{flex:1;color:#bdcce0;line-height:1.3}.history-status{color:#85dcb4;font-size:.8cqw}.note{font-size:.74cqw;line-height:1.4;color:#c1d0e5;background:#232d3e;border-radius:.4cqw;padding:.6cqw;min-height:2.4cqw;margin:0;flex-shrink:0}.output-panel{display:flex;align-items:center;gap:1.2cqw;background:#12211f;border:1px solid #35594c;border-radius:.65cqw;min-height:5.8cqw;padding:.65cqw 1cqw;flex-shrink:0}.output-label{min-width:12cqw;border-right:1px solid #3c5c52}.output-label strong{display:block;font:600 1.2cqw Consolas,monospace;color:#b4ead3}.output-label>span{display:block;font-size:.65cqw;color:#85a99b;margin-top:.3cqw}#output{flex:1;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;font:600 2.1cqw/1.25 Consolas,monospace;color:#baf4d6}#output.multiline{font-size:.92cqw;line-height:1.4}#output:empty{display:none}#output-placeholder{flex:1;color:#78998b;font-size:.82cqw}#output-status{color:#a2c9b8;font-size:.67cqw;white-space:nowrap}footer{display:flex;justify-content:space-between;align-items:center;gap:1cqw;font-size:.59cqw;color:#8398b9;min-height:1cqw;flex-shrink:0}[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}@media(max-width:700px){.viewport{padding:4px}.lesson{width:min(calc(100vw - 8px),calc((100dvh - 8px)*16/9));padding:1.4vw 1.5vw .8vw}}
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Bài 08 | Khối lượng các lô hàng — HSG Tin 9</title>
+<style>:root{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#1b2c41;background:#f0f4fa}*{box-sizing:border-box}body{margin:0}header{background:linear-gradient(120deg,#132343,#126a8f);padding:33px 12px;color:white}.wrap{max-width:1230px;margin:auto;padding-left:14px;padding-right:14px}.eyebrow{font-size:12px;letter-spacing:2px;color:#9cdeff;font-weight:800}h1{font-size:clamp(28px,4.2vw,47px);margin:12px 0 8px}header p{color:#d3e9f6;margin:0}.panel{border:1px solid #dbe6ef;border-radius:17px;background:white;padding:25px;margin:18px 0;box-shadow:0 8px 27px #1c334b0a}.hidden{display:none!important}h2{font-size:27px;margin:13px 0 18px}h3{font-size:19px}p,li{line-height:1.64}.pill{display:inline-block;color:#006d9c;background:#e5f5ff;border-radius:24px;padding:7px 12px;font:800 12px system-ui}#nav{display:flex;gap:8px;flex-wrap:wrap;padding:18px 0 2px}button{border:0;background:#087fae;color:white;padding:11px 16px;border-radius:10px;font:700 14px system-ui;cursor:pointer}button:hover:not(:disabled){filter:brightness(.94)}button:disabled{opacity:.45;cursor:not-allowed}#nav button{background:white;color:#3c556e;border:1px solid #d8e4ef;font-size:13px}#nav button.active{background:#087fae;color:white}.secondary{background:#e6eff7;color:#234e6a}.twocol,.simgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.mini,.minibox{background:#f4f8fd;border:1px solid #dae7f2;border-radius:11px;padding:15px;line-height:1.55}.mini pre{font:700 18px/1.5 Consolas,monospace}.inputrow,.buttons{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin:16px 0}.inputrow label{flex:1;min-width:180px;font-weight:650}.block{display:block;margin:15px 0;font-weight:650}input,select,textarea{display:block;width:100%;margin-top:7px;border:1px solid #bfd0df;border-radius:9px;padding:12px;font:inherit}textarea{min-height:90px}.values{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.value{border:2px solid #dae5ef;background:#f4f9fc;border-radius:10px;min-width:73px;text-align:center;padding:10px}.value small{color:#54728d;display:block;font-size:12px}.value b{font-size:18px}.value.on{border-color:#0a83c5;background:#e3f3ff}.value.done{border-color:#32a774;background:#e3faee}.formula{display:grid;gap:12px;background:#eaf5ff;border-radius:12px;padding:18px}.steps{background:#f4f8fc;border-radius:11px;padding:13px 25px}code,pre{font-family:Consolas,"Courier New",monospace}.quiz{margin-top:23px;border:1px solid #bedbea;background:#f7fbff;border-radius:12px;padding:17px}.choice{display:block;background:white;color:#203f57;text-align:left;border:1px solid #cbdce8;margin:8px 0;width:100%}.choice.correct{background:#dff7e8;border-color:#38a36f}.choice.wrong{background:#ffe8e8;border-color:#cd6767}.feedback{font-weight:700}.code{background:#0e1f36;color:#e9f5ff;min-height:350px;max-height:620px;overflow:auto;font-size:13px;line-height:1.85;border-radius:12px;padding:15px}.code .line{display:block;padding:0 7px;border-left:3px solid transparent;white-space:pre}.code .line.on{border-color:#ffe17b;background:#254f79}.lineno{color:#89a3b7;user-select:none}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stats span{overflow-wrap:anywhere;background:#e7f1f9;padding:10px;border-radius:9px;font:700 14px Consolas}.history{background:#f4f8fc;border-radius:11px;height:165px;overflow:auto;padding:13px 12px 13px 35px;font:13px/1.6 Consolas}.output{background:#10273d;color:#a5e8bd;padding:15px;border-radius:10px;white-space:pre-wrap;word-break:break-word;max-height:250px;overflow:auto}.explain-row{display:grid;grid-template-columns:45px 1fr;gap:10px;border-bottom:1px solid #e9eff5;padding:8px}.explain-row strong{color:#087fae}.ok{color:#087e50}.bad{color:#b52c31}.zoomed{position:fixed;inset:3vh 3vw;z-index:100;max-height:94vh!important;font-size:17px;box-shadow:0 0 0 200vmax #0009}footer{text-align:center;color:#667f90;padding:25px 0}@media(max-width:800px){.twocol,.simgrid{grid-template-columns:1fr}.panel{padding:17px}.code{font-size:12px}h2{font-size:23px}.value{min-width:60px;padding:8px}}
+[hidden]{display:none!important}.simgrid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.source{padding:12px 0;max-height:430px;overflow:auto;background:#132343;color:#eaf5ff;border-radius:12px;font:15px/1.65 Consolas,monospace}.source div{white-space:pre;padding:0 12px}.source .running{background:#275578;border-left:4px solid #fbc562;padding-left:8px}.line-no{display:inline-block;width:3ch;color:#b4c9dc;user-select:none}.status{font-variant-numeric:tabular-nums}.status dt{font-weight:700}.status dd{margin:0 0 7px}.answers{margin-top:12px}.io-text{width:100%;min-height:110px;font:16px Consolas,monospace}.feedback{margin-top:12px}.result{white-space:pre-wrap;overflow-wrap:anywhere}.sample{overflow:auto}.steps li{margin:6px 0}@media(max-width:780px){.simgrid{grid-template-columns:1fr}}
 </style></head>
-<body><div class="viewport"><main class="lesson" aria-label="Mô phỏng thuật toán C++">
-<header><div><div class="eyebrow">↳ TIN HỌC 9 · MÔ PHỎNG C++</div><h1 id="title"></h1><p id="subtitle"></p></div><div class="controls"><span id="progress" role="status"></span><div><button id="start" type="button">▶ Bắt đầu</button><button id="reset" type="button">↺ Reset</button></div></div></header>
-<section class="workspace"><article class="panel"><h2><span>01</span>Code C++</h2><div id="code" class="code" aria-label="Code C++"></div><div class="caption"><span id="phase"></span><p id="caption"></p></div></article>
-<article class="panel"><h2><span>02</span>Lưu đồ thuật toán</h2><div id="flow" class="flow" aria-label="Lưu đồ thuật toán"></div><p id="flow-note" class="flow-note"></p></article>
-<article class="panel"><h2><span>03</span>Trạng thái + Lịch sử</h2><div class="state"><div id="variables" class="variables"></div><div class="condition"><span id="condition-label"></span><strong id="condition-expression"></strong><span id="condition-result" class="result"></span></div><div id="arrays" class="arrays"></div><div id="history-title" class="history-title">Lịch sử thực hiện</div><ol id="history" class="history"></ol><p id="note" class="note" role="status" aria-live="polite"></p></div></article></section>
-<section class="output-panel"><div class="output-label"><strong>&gt;_ Output</strong><span>Màn hình kết quả</span></div><pre id="output" aria-live="polite"></pre><span id="output-placeholder">Kết quả sẽ xuất hiện khi chạy lệnh xuất.</span><span id="output-status"></span></section>
-<footer><span id="footer"></span><span>Code → Lưu đồ → Trạng thái → Output</span></footer>
-</main></div><script id="lesson-data" type="application/json">{"title":"Bài 08 · Khối lượng các lô hàng","subtitle":"Từ báo cáo trung bình đến khối lượng riêng từng đợt","footer":"LUYEN08.INP → LUYEN08.OUT · Mỗi lần nhấn xử lý một đợt hàng.","code":["#include \u003cbits/stdc++.h\u003e","using namespace std;","","int main() {","    freopen(\"LUYEN08.INP\", \"r\", stdin);","    freopen(\"LUYEN08.OUT\", \"w\", stdout);","    int N;","    cin \u003e\u003e N;","    long long tongTruoc = 0;","    for (int i = 1; i \u003c= N; ++i) {","        long long C, W;","        cin \u003e\u003e C \u003e\u003e W;","        long long tongHienTai = C * W;","        cout \u003c\u003c tongHienTai - tongTruoc;","        cout \u003c\u003c (i == N ? '\\n' : ' ');","        tongTruoc = tongHienTai;","    }","    return 0;","}"],"expectedOutput":"10 20 26\n","flow":{"width":350,"height":558,"nodes":[{"id":"start","kind":"terminator","x":52,"y":8,"w":246,"h":41,"title":"Bắt đầu","code":""},{"id":"setup","kind":"io","x":52,"y":65,"w":246,"h":57,"title":"Mở tệp, đọc N","code":"tongTruoc = 0, i = 1"},{"id":"check","kind":"decision","x":52,"y":139,"w":246,"h":78,"title":"Còn đợt hàng?","code":"i \u003c= N"},{"id":"read","kind":"io","x":52,"y":238,"w":246,"h":47,"title":"Đọc số kiện và trung bình","code":"cin \u003e\u003e C \u003e\u003e W"},{"id":"total","kind":"process","x":52,"y":301,"w":246,"h":48,"title":"Tính tổng đến đợt i","code":"tongHienTai = C * W"},{"id":"emit","kind":"io","x":52,"y":366,"w":246,"h":57,"title":"Xuất khối lượng đợt i","code":"tongHienTai - tongTruoc"},{"id":"advance","kind":"process","x":52,"y":439,"w":246,"h":54,"title":"Lưu tổng và tăng i","code":"tongTruoc = tongHienTai"},{"id":"end","kind":"terminator","x":52,"y":511,"w":246,"h":40,"title":"Kết thúc","code":""}],"edges":[{"id":"start-setup","from":"start","to":"setup","path":"M175 49 V65"},{"id":"setup-check","from":"setup","to":"check","path":"M175 122 V139"},{"id":"yes","from":"check","to":"read","path":"M175 217 V238","label":"✓ ĐÚNG","labelX":217,"labelY":233},{"id":"read-total","from":"read","to":"total","path":"M175 285 V301"},{"id":"total-emit","from":"total","to":"emit","path":"M175 349 V366"},{"id":"emit-advance","from":"emit","to":"advance","path":"M175 423 V439"},{"id":"loop","from":"advance","to":"check","path":"M52 465 H22 V178 H52","transient":true},{"id":"no","from":"check","to":"end","path":"M298 178 H331 V531 H298","label":"✕ SAI","labelX":329,"labelY":166}]},"initial":{"variables":{},"condition":{"expression":"i \u003c= N","result":null},"arrays":[],"history":[],"output":"","phase":"TRƯỚC KHI CHẠY","caption":"Ví dụ có 3 đợt: (2, 5), (5, 6), (8, 7). Bấm Bắt đầu để xử lý đợt 1.","lines":[],"activeNodes":["start"],"activeEdges":[],"duration":620},"segments":[{"label":"Đợt 1","frames":[{"variables":{"N":3,"i":1,"tongTruoc":0},"condition":{"expression":"i \u003c= N","result":null},"arrays":[],"history":[],"output":"","phase":"KHỞI TẠO","caption":"Đọc N = 3. Trước đợt 1, tổng khối lượng bằng 0.","lines":[5,6,8,9,10],"activeNodes":["setup"],"activeEdges":["start-setup"],"duration":1500},{"variables":{"N":3,"i":1,"tongTruoc":0},"condition":{"expression":"1 \u003c= 3","result":true},"arrays":[],"history":[],"output":"","phase":"KIỂM TRA VÒNG LẶP","caption":"Xử lý đợt 1.","lines":[10],"activeNodes":["check"],"activeEdges":["setup-check"],"duration":1500,"focus":{"line":10,"text":"i \u003c= N"}},{"variables":{"N":3,"i":1,"tongTruoc":0,"C":2,"W":5},"condition":{"expression":"1 \u003c= 3","result":true},"arrays":[],"history":[],"output":"","phase":"ĐỌC BÁO CÁO","caption":"Đến hết đợt 1: có 2 kiện, trung bình 5 kg mỗi kiện.","lines":[11,12],"activeNodes":["read"],"activeEdges":["yes"],"duration":1500},{"variables":{"N":3,"i":1,"tongTruoc":0,"C":2,"W":5,"tongHienTai":10},"condition":{"expression":"1 \u003c= 3","result":true},"arrays":[],"history":[],"output":"","phase":"TÍNH TỔNG","caption":"Tổng khối lượng đến đợt 1 là 2 × 5 = 10 kg.","lines":[13],"activeNodes":["total"],"activeEdges":["read-total"],"duration":1500},{"variables":{"N":3,"i":1,"tongTruoc":0,"C":2,"W":5,"tongHienTai":10},"condition":{"expression":"1 \u003c= 3","result":true},"arrays":[],"history":[{"label":"Đợt 1","text":"10 − 0 = 10 kg"}],"output":"10","phase":"XUẤT KẾT QUẢ","caption":"Riêng đợt 1 nhận 10 − 0 = 10 kg.","lines":[14],"activeNodes":["emit"],"activeEdges":["total-emit"],"duration":1500},{"variables":{"N":3,"i":1,"tongTruoc":0,"C":2,"W":5,"tongHienTai":10},"condition":{"expression":"1 \u003c= 3","result":true},"arrays":[],"history":[{"label":"Đợt 1","text":"10 − 0 = 10 kg"}],"output":"10 ","phase":"XUẤT DẤU PHÂN CÁCH","caption":"In một dấu cách trước kết quả tiếp theo.","lines":[15],"activeNodes":["emit"],"activeEdges":[],"duration":1500},{"variables":{"N":3,"i":1,"tongTruoc":10,"C":2,"W":5,"tongHienTai":10},"condition":{"expression":"1 \u003c= 3","result":true},"arrays":[],"history":[{"label":"Đợt 1","text":"10 − 0 = 10 kg"}],"output":"10 ","phase":"LƯU TỔNG","caption":"Lưu 10 kg để dùng cho lần trừ tiếp theo.","lines":[16],"activeNodes":["advance"],"activeEdges":["emit-advance"],"duration":1500},{"variables":{"N":3,"i":2,"tongTruoc":10},"condition":{"expression":"2 \u003c= 3","result":null},"arrays":[],"history":[{"label":"Đợt 1","text":"10 − 0 = 10 kg"}],"output":"10 ","phase":"TĂNG i","caption":"i tăng lên 2.","lines":[10],"activeNodes":["advance"],"activeEdges":["loop"],"duration":450,"focus":{"line":10,"text":"++i"}},{"variables":{"N":3,"i":2,"tongTruoc":10},"condition":{"expression":"2 \u003c= 3","result":null},"arrays":[],"history":[{"label":"Đợt 1","text":"10 − 0 = 10 kg"}],"output":"10 ","phase":"CHỜ LƯỢT TIẾP","caption":"Bấm nút để xử lý đợt 2.","lines":[],"activeNodes":["check"],"activeEdges":[],"duration":0}]},{"label":"Đợt 2","frames":[{"variables":{"N":3,"i":2,"tongTruoc":10},"condition":{"expression":"2 \u003c= 3","result":true},"arrays":[],"history":[{"label":"Đợt 1","text":"10 − 0 = 10 kg"}],"output":"10 ","phase":"KIỂM TRA VÒNG LẶP","caption":"Xử lý đợt 2.","lines":[10],"activeNodes":["check"],"activeEdges":[],"duration":620,"focus":{"line":10,"text":"i \u003c= N"}},{"variables":{"N":3,"i":2,"tongTruoc":10,"C":5,"W":6},"condition":{"expression":"2 \u003c= 3","result":true},"arrays":[],"history":[{"label":"Đợt 1","text":"10 − 0 = 10 kg"}],"output":"10 ","phase":"ĐỌC BÁO CÁO","caption":"Đến hết đợt 2: có 5 kiện, trung bình 6 kg mỗi kiện.","lines":[11,12],"activeNodes":["read"],"activeEdges":["yes"],"duration":620},{"variables":{"N":3,"i":2,"tongTruoc":10,"C":5,"W":6,"tongHienTai":30},"condition":{"expression":"2 \u003c= 3","result":true},"arrays":[],"history":[{"label":"Đợt 1","text":"10 − 0 = 10 kg"}],"output":"10 ","phase":"TÍNH TỔNG","caption":"Tổng khối lượng đến đợt 2 là 5 × 6 = 30 kg.","lines":[13],"activeNodes":["total"],"activeEdges":["read-total"],"duration":620},{"variables":{"N":3,"i":2,"tongTruoc":10,"C":5,"W":6,"tongHienTai":30},"condition":{"expression":"2 \u003c= 3","result":true},"arrays":[],"history":[{"label":"Đợt 1","text":"10 − 0 = 10 kg"},{"label":"Đợt 2","text":"30 − 10 = 20 kg"}],"output":"10 20","phase":"XUẤT KẾT QUẢ","caption":"Riêng đợt 2 nhận 30 − 10 = 20 kg.","lines":[14],"activeNodes":["emit"],"activeEdges":["total-emit"],"duration":620},{"variables":{"N":3,"i":2,"tongTruoc":10,"C":5,"W":6,"tongHienTai":30},"condition":{"expression":"2 \u003c= 3","result":true},"arrays":[],"history":[{"label":"Đợt 1","text":"10 − 0 = 10 kg"},{"label":"Đợt 2","text":"30 − 10 = 20 kg"}],"output":"10 20 ","phase":"XUẤT DẤU PHÂN CÁCH","caption":"In một dấu cách trước kết quả tiếp theo.","lines":[15],"activeNodes":["emit"],"activeEdges":[],"duration":620},{"variables":{"N":3,"i":2,"tongTruoc":30,"C":5,"W":6,"tongHienTai":30},"condition":{"expression":"2 \u003c= 3","result":true},"arrays":[],"history":[{"label":"Đợt 1","text":"10 − 0 = 10 kg"},{"label":"Đợt 2","text":"30 − 10 = 20 kg"}],"output":"10 20 ","phase":"LƯU TỔNG","caption":"Lưu 30 kg để dùng cho lần trừ tiếp theo.","lines":[16],"activeNodes":["advance"],"activeEdges":["emit-advance"],"duration":620},{"variables":{"N":3,"i":3,"tongTruoc":30},"condition":{"expression":"3 \u003c= 3","result":null},"arrays":[],"history":[{"label":"Đợt 1","text":"10 − 0 = 10 kg"},{"label":"Đợt 2","text":"30 − 10 = 20 kg"}],"output":"10 20 ","phase":"TĂNG i","caption":"i tăng lên 3.","lines":[10],"activeNodes":["advance"],"activeEdges":["loop"],"duration":450,"focus":{"line":10,"text":"++i"}},{"variables":{"N":3,"i":3,"tongTruoc":30},"condition":{"expression":"3 \u003c= 3","result":null},"arrays":[],"history":[{"label":"Đợt 1","text":"10 − 0 = 10 kg"},{"label":"Đợt 2","text":"30 − 10 = 20 kg"}],"output":"10 20 ","phase":"CHỜ LƯỢT TIẾP","caption":"Bấm nút để xử lý đợt 3.","lines":[],"activeNodes":["check"],"activeEdges":[],"duration":0}]},{"label":"Đợt 3","frames":[{"variables":{"N":3,"i":3,"tongTruoc":30},"condition":{"expression":"3 \u003c= 3","result":true},"arrays":[],"history":[{"label":"Đợt 1","text":"10 − 0 = 10 kg"},{"label":"Đợt 2","text":"30 − 10 = 20 kg"}],"output":"10 20 ","phase":"KIỂM TRA VÒNG LẶP","caption":"Xử lý đợt 3.","lines":[10],"activeNodes":["check"],"activeEdges":[],"duration":1500,"focus":{"line":10,"text":"i \u003c= N"}},{"variables":{"N":3,"i":3,"tongTruoc":30,"C":8,"W":7},"condition":{"expression":"3 \u003c= 3","result":true},"arrays":[],"history":[{"label":"Đợt 1","text":"10 − 0 = 10 kg"},{"label":"Đợt 2","text":"30 − 10 = 20 kg"}],"output":"10 20 ","phase":"ĐỌC BÁO CÁO","caption":"Đến hết đợt 3: có 8 kiện, trung bình 7 kg mỗi kiện.","lines":[11,12],"activeNodes":["read"],"activeEdges":["yes"],"duration":1500},{"variables":{"N":3,"i":3,"tongTruoc":30,"C":8,"W":7,"tongHienTai":56},"condition":{"expression":"3 \u003c= 3","result":true},"arrays":[],"history":[{"label":"Đợt 1","text":"10 − 0 = 10 kg"},{"label":"Đợt 2","text":"30 − 10 = 20 kg"}],"output":"10 20 ","phase":"TÍNH TỔNG","caption":"Tổng khối lượng đến đợt 3 là 8 × 7 = 56 kg.","lines":[13],"activeNodes":["total"],"activeEdges":["read-total"],"duration":1500},{"variables":{"N":3,"i":3,"tongTruoc":30,"C":8,"W":7,"tongHienTai":56},"condition":{"expression":"3 \u003c= 3","result":true},"arrays":[],"history":[{"label":"Đợt 1","text":"10 − 0 = 10 kg"},{"label":"Đợt 2","text":"30 − 10 = 20 kg"},{"label":"Đợt 3","text":"56 − 30 = 26 kg"}],"output":"10 20 26","phase":"XUẤT KẾT QUẢ","caption":"Riêng đợt 3 nhận 56 − 30 = 26 kg.","lines":[14],"activeNodes":["emit"],"activeEdges":["total-emit"],"duration":1500},{"variables":{"N":3,"i":3,"tongTruoc":30,"C":8,"W":7,"tongHienTai":56},"condition":{"expression":"3 \u003c= 3","result":true},"arrays":[],"history":[{"label":"Đợt 1","text":"10 − 0 = 10 kg"},{"label":"Đợt 2","text":"30 − 10 = 20 kg"},{"label":"Đợt 3","text":"56 − 30 = 26 kg"}],"output":"10 20 26\n","phase":"XUẤT DẤU PHÂN CÁCH","caption":"Xuống dòng sau kết quả cuối.","lines":[15],"activeNodes":["emit"],"activeEdges":[],"duration":1500},{"variables":{"N":3,"i":3,"tongTruoc":56,"C":8,"W":7,"tongHienTai":56},"condition":{"expression":"3 \u003c= 3","result":true},"arrays":[],"history":[{"label":"Đợt 1","text":"10 − 0 = 10 kg"},{"label":"Đợt 2","text":"30 − 10 = 20 kg"},{"label":"Đợt 3","text":"56 − 30 = 26 kg"}],"output":"10 20 26\n","phase":"LƯU TỔNG","caption":"Lưu 56 kg để dùng cho lần trừ tiếp theo.","lines":[16],"activeNodes":["advance"],"activeEdges":["emit-advance"],"duration":1500},{"variables":{"N":3,"i":4,"tongTruoc":56},"condition":{"expression":"4 \u003c= 3","result":null},"arrays":[],"history":[{"label":"Đợt 1","text":"10 − 0 = 10 kg"},{"label":"Đợt 2","text":"30 − 10 = 20 kg"},{"label":"Đợt 3","text":"56 − 30 = 26 kg"}],"output":"10 20 26\n","phase":"TĂNG i","caption":"i tăng lên 4.","lines":[10],"activeNodes":["advance"],"activeEdges":["loop"],"duration":450,"focus":{"line":10,"text":"++i"}},{"variables":{"N":3,"i":4,"tongTruoc":56},"condition":{"expression":"4 \u003c= 3","result":false},"arrays":[],"history":[{"label":"Đợt 1","text":"10 − 0 = 10 kg"},{"label":"Đợt 2","text":"30 − 10 = 20 kg"},{"label":"Đợt 3","text":"56 − 30 = 26 kg"}],"output":"10 20 26\n","phase":"KIỂM TRA VÒNG LẶP","caption":"4 \u003e 3, vòng lặp kết thúc.","lines":[10],"activeNodes":["check"],"activeEdges":[],"duration":1500,"focus":{"line":10,"text":"i \u003c= N"}},{"variables":{"N":3,"tongTruoc":56},"condition":{"expression":"4 \u003c= 3","result":false},"arrays":[],"history":[{"label":"Đợt 1","text":"10 − 0 = 10 kg"},{"label":"Đợt 2","text":"30 − 10 = 20 kg"},{"label":"Đợt 3","text":"56 − 30 = 26 kg"}],"output":"10 20 26\n","phase":"HOÀN THÀNH","caption":"Ba đợt lần lượt nhận 10, 20 và 26 kg.","lines":[18],"activeNodes":["end"],"activeEdges":["no"],"duration":1500,"done":true}]}]}</script><script>function createPlayer(lesson, {onFrame = () => {}, wait = ms => new Promise(resolve => setTimeout(resolve, ms))} = {}) {
-  const copy = value => JSON.parse(JSON.stringify(value));
-  let frame = copy(lesson.initial), next = 0, busy = false, generation = 0;
-  const snapshot = () => copy(frame);
-  const emit = () => onFrame(snapshot(), {busy, nextSegment: next, totalSegments: lesson.segments.length, finished: !!frame.done || next >= lesson.segments.length});
-  function reset() {generation++; frame = copy(lesson.initial); next = 0; busy = false; emit();}
-  async function run() {
-    if (busy || frame.done || next >= lesson.segments.length) return false;
-    const token = ++generation;
-    busy = true; emit();
-    try {
-      for (const item of lesson.segments[next].frames) {
-        frame = copy(item); emit();
-        await wait(item.duration ?? 600);
-        if (token !== generation) return false;
-      }
-      next++; busy = false; emit(); return true;
-    } catch (error) {
-      if (token === generation) {busy = false; emit();}
-      throw error;
-    }
-  }
-  return {run, reset, getState: snapshot, getMeta: () => ({busy, nextSegment: next}), start: emit};
-}
+<body><header><div class="wrap"><span class="eyebrow">HSG TIN HỌC 9 · C++ ACADEMY</span><h1>Bài 08 · Khối lượng các lô hàng</h1><p>Từ khối lượng trung bình đến khối lượng nhận riêng trong từng đợt</p></div></header>
+<main class="wrap">
+<nav id="nav" aria-label="Năm chặng"></nav>
+<section class="panel" id="s0"><h2>Đọc hiểu bài toán</h2>
+<p>Sau đợt <var>i</var>, kho ghi lại tổng số kiện <code>C[i]</code> đã nhận và khối lượng trung bình <code>W[i]</code> của tất cả các kiện đó. Hãy tìm khối lượng hàng nhận riêng trong từng đợt.</p>
+<p>Mỗi đợt có ít nhất một kiện mới. Có <code>1 ≤ N ≤ 100000</code>, <code>1 ≤ C[1] &lt; … &lt; C[N] ≤ 10⁹</code> và <code>1 ≤ W[i] ≤ 10⁹</code>. Dữ liệu bảo đảm khối lượng từng đợt là số nguyên dương.</p>
+<div class="twocol"><div class="mini"><h3>LUYEN08.INP</h3><p>Dòng đầu chứa N. N dòng tiếp theo, mỗi dòng chứa C và W của một đợt.</p><pre>3
+2 5
+5 6
+8 7</pre></div><div class="mini"><h3>LUYEN08.OUT</h3><p>In N khối lượng theo thứ tự các đợt, tính bằng kg.</p><pre>10 20 26</pre></div></div>
+<details class="answers"><summary>Dòng <code>5 6</code> cho biết điều gì?</summary><p>Tính đến hết đợt 2, kho đã nhận tổng cộng 5 kiện, trung bình mỗi kiện nặng 6 kg.</p></details></section>
+<section class="panel" id="s1" hidden><h2>Khám phá quy luật</h2>
+<p>Đến hết đợt 1, kho nhận 2 kiện, trung bình 5 kg mỗi kiện. Đến hết đợt 2, kho nhận 5 kiện, trung bình 6 kg mỗi kiện.</p>
+<ol><li>Tổng khối lượng đến hết đợt 1 là bao nhiêu?</li><li>Tổng khối lượng đến hết đợt 2 là bao nhiêu?</li><li>Kho nhận thêm bao nhiêu kg trong đợt 2?</li></ol>
+<form id="predict"><label for="guess">Dự đoán khối lượng riêng đợt 2 (kg)</label> <input id="guess" type="number" min="0" required> <button>Kiểm tra dự đoán</button></form>
+<p id="guess-result" class="feedback" aria-live="polite"></p>
+<details class="answers"><summary>Xem cách tính</summary><p>Tổng sau đợt 1 là 2 × 5 = 10 kg. Tổng sau đợt 2 là 5 × 6 = 30 kg. Riêng đợt 2 nhận 30 − 10 = 20 kg.</p><p>Sau đợt 3, tổng là 8 × 7 = 56 kg. Riêng đợt 3 nhận 56 − 30 = 26 kg.</p></details></section>
+<section class="panel" id="s2" hidden><h2>Hình thành thuật toán</h2>
+<div class="minibox"><p><strong>Tổng đến hết đợt i</strong> = <code>C[i] * W[i]</code></p><p><strong>Khối lượng riêng đợt i</strong> = <code>tongHienTai - tongTruoc</code></p></div>
+<ol class="steps"><li>Đọc <code>N</code> và đặt <code>tongTruoc = 0</code>.</li><li>Với mỗi đợt, đọc <code>C</code>, <code>W</code> và tính <code>tongHienTai = C * W</code>.</li><li>Xuất <code>tongHienTai - tongTruoc</code>.</li><li>Gán <code>tongTruoc = tongHienTai</code> để xử lý đợt tiếp theo.</li></ol>
+<p>Dùng <code>long long</code> cho <code>C</code>, <code>W</code> và các biến tổng vì tích có thể đạt 10¹⁸. Thời gian O(N), bộ nhớ phụ O(1).</p></section>
+<section class="panel" id="s3" hidden><h2>Mô phỏng từng dòng C++</h2>
+<p>Dữ liệu mẫu gồm ba cặp <code>(2, 5)</code>, <code>(5, 6)</code>, <code>(8, 7)</code>. Chọn <strong>Bước tiếp</strong> để theo dõi dòng đang thực thi.</p>
+<div class="buttons"><button id="step-back" class="secondary">← Bước trước</button><button id="step-next">Bước tiếp →</button><button id="play" class="secondary">Chạy tự động</button><button id="pause" class="secondary">Tạm dừng</button><button id="reset" class="secondary">Đặt lại</button></div>
+<div class="simgrid"><div><h3>Mã C++</h3><div id="source" class="source" tabindex="0"></div></div>
+<div><h3>Trạng thái và lịch sử</h3><div class="minibox"><strong id="phase"></strong><p id="caption"></p><p id="condition"></p><dl id="vars" class="status"></dl></div>
+<ol id="history"></ol><h3>LUYEN08.OUT</h3><pre id="output" class="minibox result"></pre></div></div></section>
+<section class="panel" id="s4" hidden><h2>Tự lập trình và kiểm tra</h2>
+<p>Viết chương trình đọc <code>LUYEN08.INP</code>, ghi <code>LUYEN08.OUT</code> và dùng một vòng lặp để xử lý từng cặp <code>C W</code>.</p>
+<details><summary>Xem mã C++ tham khảo</summary><pre id="solution" class="source sample"></pre></details>
+<h3>Thử dữ liệu đầu vào</h3>
+<p>Dòng đầu ghi N. Mỗi dòng tiếp theo ghi một cặp C và W.</p>
+<form id="test-form"><label for="test-input">Nội dung LUYEN08.INP</label><textarea class="io-text" id="test-input" required>3
+2 5
+5 6
+8 7</textarea><div class="buttons"><button>Tính Output</button></div></form>
+<pre id="test-result" class="minibox result" aria-live="polite"></pre>
+<p>Trang tính kết quả bằng JavaScript với số nguyên chính xác đến 10¹⁸. Anh có thể chạy mã C++ trong môi trường lập trình để kiểm tra bài làm.</p></section>
+</main>
+<script id="simulation" type="application/json">{"code":["#include \u003cbits/stdc++.h>","using namespace std;","","int main() {","    freopen(\"LUYEN08.INP\", \"r\", stdin);","    freopen(\"LUYEN08.OUT\", \"w\", stdout);","    int N;","    cin >> N;","    long long tongTruoc = 0;","    for (int i = 1; i \u003c= N; ++i) {","        long long C, W;","        cin >> C >> W;","        long long tongHienTai = C * W;","        cout \u003c\u003c tongHienTai - tongTruoc;","        cout \u003c\u003c (i == N ? '\\n' : ' ');","        tongTruoc = tongHienTai;","    }","    return 0;","}"],"initial":{"variables":{},"condition":{"expression":"i \u003c= N","result":null},"arrays":[],"history":[],"output":"","phase":"TRƯỚC KHI CHẠY","caption":"Ví dụ có 3 đợt: (2, 5), (5, 6), (8, 7). Bấm Bắt đầu để xử lý đợt 1.","lines":[],"activeNodes":["start"],"activeEdges":[],"duration":620},"frames":[{"variables":{"N":3,"i":1,"tongTruoc":0},"condition":{"expression":"i \u003c= N","result":null},"arrays":[],"history":[],"output":"","phase":"KHỞI TẠO","caption":"Đọc N = 3. Trước đợt 1, tổng khối lượng bằng 0.","lines":[5,6,8,9,10],"activeNodes":["setup"],"activeEdges":["start-setup"],"duration":1500},{"variables":{"N":3,"i":1,"tongTruoc":0},"condition":{"expression":"1 \u003c= 3","result":true},"arrays":[],"history":[],"output":"","phase":"KIỂM TRA VÒNG LẶP","caption":"Xử lý đợt 1.","lines":[10],"activeNodes":["check"],"activeEdges":["setup-check"],"duration":1500,"focus":{"line":10,"text":"i \u003c= N"}},{"variables":{"N":3,"i":1,"tongTruoc":0,"C":2,"W":5},"condition":{"expression":"1 \u003c= 3","result":true},"arrays":[],"history":[],"output":"","phase":"ĐỌC BÁO CÁO","caption":"Đến hết đợt 1: có 2 kiện, trung bình 5 kg mỗi kiện.","lines":[11,12],"activeNodes":["read"],"activeEdges":["yes"],"duration":1500},{"variables":{"N":3,"i":1,"tongTruoc":0,"C":2,"W":5,"tongHienTai":10},"condition":{"expression":"1 \u003c= 3","result":true},"arrays":[],"history":[],"output":"","phase":"TÍNH TỔNG","caption":"Tổng khối lượng đến đợt 1 là 2 × 5 = 10 kg.","lines":[13],"activeNodes":["total"],"activeEdges":["read-total"],"duration":1500},{"variables":{"N":3,"i":1,"tongTruoc":0,"C":2,"W":5,"tongHienTai":10},"condition":{"expression":"1 \u003c= 3","result":true},"arrays":[],"history":[{"label":"Đợt 1","text":"10 − 0 = 10 kg"}],"output":"10","phase":"XUẤT KẾT QUẢ","caption":"Riêng đợt 1 nhận 10 − 0 = 10 kg.","lines":[14],"activeNodes":["emit"],"activeEdges":["total-emit"],"duration":1500},{"variables":{"N":3,"i":1,"tongTruoc":0,"C":2,"W":5,"tongHienTai":10},"condition":{"expression":"1 \u003c= 3","result":true},"arrays":[],"history":[{"label":"Đợt 1","text":"10 − 0 = 10 kg"}],"output":"10 ","phase":"XUẤT DẤU PHÂN CÁCH","caption":"In một dấu cách trước kết quả tiếp theo.","lines":[15],"activeNodes":["emit"],"activeEdges":[],"duration":1500},{"variables":{"N":3,"i":1,"tongTruoc":10,"C":2,"W":5,"tongHienTai":10},"condition":{"expression":"1 \u003c= 3","result":true},"arrays":[],"history":[{"label":"Đợt 1","text":"10 − 0 = 10 kg"}],"output":"10 ","phase":"LƯU TỔNG","caption":"Lưu 10 kg để dùng cho lần trừ tiếp theo.","lines":[16],"activeNodes":["advance"],"activeEdges":["emit-advance"],"duration":1500},{"variables":{"N":3,"i":2,"tongTruoc":10},"condition":{"expression":"2 \u003c= 3","result":null},"arrays":[],"history":[{"label":"Đợt 1","text":"10 − 0 = 10 kg"}],"output":"10 ","phase":"TĂNG i","caption":"i tăng lên 2.","lines":[10],"activeNodes":["advance"],"activeEdges":["loop"],"duration":450,"focus":{"line":10,"text":"++i"}},{"variables":{"N":3,"i":2,"tongTruoc":10},"condition":{"expression":"2 \u003c= 3","result":true},"arrays":[],"history":[{"label":"Đợt 1","text":"10 − 0 = 10 kg"}],"output":"10 ","phase":"KIỂM TRA VÒNG LẶP","caption":"Xử lý đợt 2.","lines":[10],"activeNodes":["check"],"activeEdges":[],"duration":620,"focus":{"line":10,"text":"i \u003c= N"}},{"variables":{"N":3,"i":2,"tongTruoc":10,"C":5,"W":6},"condition":{"expression":"2 \u003c= 3","result":true},"arrays":[],"history":[{"label":"Đợt 1","text":"10 − 0 = 10 kg"}],"output":"10 ","phase":"ĐỌC BÁO CÁO","caption":"Đến hết đợt 2: có 5 kiện, trung bình 6 kg mỗi kiện.","lines":[11,12],"activeNodes":["read"],"activeEdges":["yes"],"duration":620},{"variables":{"N":3,"i":2,"tongTruoc":10,"C":5,"W":6,"tongHienTai":30},"condition":{"expression":"2 \u003c= 3","result":true},"arrays":[],"history":[{"label":"Đợt 1","text":"10 − 0 = 10 kg"}],"output":"10 ","phase":"TÍNH TỔNG","caption":"Tổng khối lượng đến đợt 2 là 5 × 6 = 30 kg.","lines":[13],"activeNodes":["total"],"activeEdges":["read-total"],"duration":620},{"variables":{"N":3,"i":2,"tongTruoc":10,"C":5,"W":6,"tongHienTai":30},"condition":{"expression":"2 \u003c= 3","result":true},"arrays":[],"history":[{"label":"Đợt 1","text":"10 − 0 = 10 kg"},{"label":"Đợt 2","text":"30 − 10 = 20 kg"}],"output":"10 20","phase":"XUẤT KẾT QUẢ","caption":"Riêng đợt 2 nhận 30 − 10 = 20 kg.","lines":[14],"activeNodes":["emit"],"activeEdges":["total-emit"],"duration":620},{"variables":{"N":3,"i":2,"tongTruoc":10,"C":5,"W":6,"tongHienTai":30},"condition":{"expression":"2 \u003c= 3","result":true},"arrays":[],"history":[{"label":"Đợt 1","text":"10 − 0 = 10 kg"},{"label":"Đợt 2","text":"30 − 10 = 20 kg"}],"output":"10 20 ","phase":"XUẤT DẤU PHÂN CÁCH","caption":"In một dấu cách trước kết quả tiếp theo.","lines":[15],"activeNodes":["emit"],"activeEdges":[],"duration":620},{"variables":{"N":3,"i":2,"tongTruoc":30,"C":5,"W":6,"tongHienTai":30},"condition":{"expression":"2 \u003c= 3","result":true},"arrays":[],"history":[{"label":"Đợt 1","text":"10 − 0 = 10 kg"},{"label":"Đợt 2","text":"30 − 10 = 20 kg"}],"output":"10 20 ","phase":"LƯU TỔNG","caption":"Lưu 30 kg để dùng cho lần trừ tiếp theo.","lines":[16],"activeNodes":["advance"],"activeEdges":["emit-advance"],"duration":620},{"variables":{"N":3,"i":3,"tongTruoc":30},"condition":{"expression":"3 \u003c= 3","result":null},"arrays":[],"history":[{"label":"Đợt 1","text":"10 − 0 = 10 kg"},{"label":"Đợt 2","text":"30 − 10 = 20 kg"}],"output":"10 20 ","phase":"TĂNG i","caption":"i tăng lên 3.","lines":[10],"activeNodes":["advance"],"activeEdges":["loop"],"duration":450,"focus":{"line":10,"text":"++i"}},{"variables":{"N":3,"i":3,"tongTruoc":30},"condition":{"expression":"3 \u003c= 3","result":true},"arrays":[],"history":[{"label":"Đợt 1","text":"10 − 0 = 10 kg"},{"label":"Đợt 2","text":"30 − 10 = 20 kg"}],"output":"10 20 ","phase":"KIỂM TRA VÒNG LẶP","caption":"Xử lý đợt 3.","lines":[10],"activeNodes":["check"],"activeEdges":[],"duration":1500,"focus":{"line":10,"text":"i \u003c= N"}},{"variables":{"N":3,"i":3,"tongTruoc":30,"C":8,"W":7},"condition":{"expression":"3 \u003c= 3","result":true},"arrays":[],"history":[{"label":"Đợt 1","text":"10 − 0 = 10 kg"},{"label":"Đợt 2","text":"30 − 10 = 20 kg"}],"output":"10 20 ","phase":"ĐỌC BÁO CÁO","caption":"Đến hết đợt 3: có 8 kiện, trung bình 7 kg mỗi kiện.","lines":[11,12],"activeNodes":["read"],"activeEdges":["yes"],"duration":1500},{"variables":{"N":3,"i":3,"tongTruoc":30,"C":8,"W":7,"tongHienTai":56},"condition":{"expression":"3 \u003c= 3","result":true},"arrays":[],"history":[{"label":"Đợt 1","text":"10 − 0 = 10 kg"},{"label":"Đợt 2","text":"30 − 10 = 20 kg"}],"output":"10 20 ","phase":"TÍNH TỔNG","caption":"Tổng khối lượng đến đợt 3 là 8 × 7 = 56 kg.","lines":[13],"activeNodes":["total"],"activeEdges":["read-total"],"duration":1500},{"variables":{"N":3,"i":3,"tongTruoc":30,"C":8,"W":7,"tongHienTai":56},"condition":{"expression":"3 \u003c= 3","result":true},"arrays":[],"history":[{"label":"Đợt 1","text":"10 − 0 = 10 kg"},{"label":"Đợt 2","text":"30 − 10 = 20 kg"},{"label":"Đợt 3","text":"56 − 30 = 26 kg"}],"output":"10 20 26","phase":"XUẤT KẾT QUẢ","caption":"Riêng đợt 3 nhận 56 − 30 = 26 kg.","lines":[14],"activeNodes":["emit"],"activeEdges":["total-emit"],"duration":1500},{"variables":{"N":3,"i":3,"tongTruoc":30,"C":8,"W":7,"tongHienTai":56},"condition":{"expression":"3 \u003c= 3","result":true},"arrays":[],"history":[{"label":"Đợt 1","text":"10 − 0 = 10 kg"},{"label":"Đợt 2","text":"30 − 10 = 20 kg"},{"label":"Đợt 3","text":"56 − 30 = 26 kg"}],"output":"10 20 26\n","phase":"XUẤT DẤU PHÂN CÁCH","caption":"Xuống dòng sau kết quả cuối.","lines":[15],"activeNodes":["emit"],"activeEdges":[],"duration":1500},{"variables":{"N":3,"i":3,"tongTruoc":56,"C":8,"W":7,"tongHienTai":56},"condition":{"expression":"3 \u003c= 3","result":true},"arrays":[],"history":[{"label":"Đợt 1","text":"10 − 0 = 10 kg"},{"label":"Đợt 2","text":"30 − 10 = 20 kg"},{"label":"Đợt 3","text":"56 − 30 = 26 kg"}],"output":"10 20 26\n","phase":"LƯU TỔNG","caption":"Lưu 56 kg để dùng cho lần trừ tiếp theo.","lines":[16],"activeNodes":["advance"],"activeEdges":["emit-advance"],"duration":1500},{"variables":{"N":3,"i":4,"tongTruoc":56},"condition":{"expression":"4 \u003c= 3","result":null},"arrays":[],"history":[{"label":"Đợt 1","text":"10 − 0 = 10 kg"},{"label":"Đợt 2","text":"30 − 10 = 20 kg"},{"label":"Đợt 3","text":"56 − 30 = 26 kg"}],"output":"10 20 26\n","phase":"TĂNG i","caption":"i tăng lên 4.","lines":[10],"activeNodes":["advance"],"activeEdges":["loop"],"duration":450,"focus":{"line":10,"text":"++i"}},{"variables":{"N":3,"i":4,"tongTruoc":56},"condition":{"expression":"4 \u003c= 3","result":false},"arrays":[],"history":[{"label":"Đợt 1","text":"10 − 0 = 10 kg"},{"label":"Đợt 2","text":"30 − 10 = 20 kg"},{"label":"Đợt 3","text":"56 − 30 = 26 kg"}],"output":"10 20 26\n","phase":"KIỂM TRA VÒNG LẶP","caption":"4 > 3, vòng lặp kết thúc.","lines":[10],"activeNodes":["check"],"activeEdges":[],"duration":1500,"focus":{"line":10,"text":"i \u003c= N"}},{"variables":{"N":3,"tongTruoc":56},"condition":{"expression":"4 \u003c= 3","result":false},"arrays":[],"history":[{"label":"Đợt 1","text":"10 − 0 = 10 kg"},{"label":"Đợt 2","text":"30 − 10 = 20 kg"},{"label":"Đợt 3","text":"56 − 30 = 26 kg"}],"output":"10 20 26\n","phase":"HOÀN THÀNH","caption":"Ba đợt lần lượt nhận 10, 20 và 26 kg.","lines":[18],"activeNodes":["end"],"activeEdges":["no"],"duration":1500,"done":true}]}</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const data = JSON.parse($("simulation").textContent);
+const frames = [data.initial, ...data.frames];
+const names = ["Đọc hiểu", "Khám phá", "Hình thành thuật toán", "Mô phỏng C++", "Tự lập trình"];
+const controls = ["step-back", "step-next", "play", "pause"];
+let index = 0;
+let timer = null;
 
-/* MO_PHONG_RENDER */
-(() => {
-  const lesson = JSON.parse(document.getElementById('lesson-data').textContent);
-  const $ = id => document.getElementById(id);
-  const el = (tag, cls, text) => {const item = document.createElement(tag); if (cls) item.className = cls; if (text !== undefined) item.textContent = String(text); return item;};
-  const svg = (tag, attrs = {}) => {const item = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const [key, value] of Object.entries(attrs)) item.setAttribute(key, String(value)); return item;};
-  $('title').textContent = lesson.title; $('subtitle').textContent = lesson.subtitle || '';
-  document.title = lesson.title;
-  $('footer').textContent = lesson.footer || 'Mỗi lần nhấn = một lượt thực hiện · Reset để làm lại';
-  $('flow-note').textContent = lesson.flow.note || '';
-  $('history-title').textContent = lesson.historyTitle || 'Lịch sử thực hiện';
-  document.documentElement.style.setProperty('--code-font', lesson.codeFont || (lesson.code.length > 24 ? '.86cqw' : '1cqw'));
-  const lineElements = lesson.code.map((text, index) => {
-    const row = el('div', 'code-line'); row.append(el('span', 'line-no', index + 1), el('code', '', text)); $('code').append(row); return row;
+function pause() {
+  clearInterval(timer);
+  timer = null;
+}
+const tabs = names.map((name, i) => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = name;
+  button.addEventListener("click", () => show(i));
+  $("nav").append(button);
+  return button;
+});
+function show(i) {
+  pause();
+  tabs.forEach((button, j) => {
+    button.classList.toggle("active", i === j);
+    if (i === j) button.setAttribute("aria-current", "step");
+    else button.removeAttribute("aria-current");
+    $("s" + j).hidden = i !== j;
   });
-  const diagram = svg('svg', {viewBox: `0 0 ${lesson.flow.width} ${lesson.flow.height}`, role: 'img', 'aria-label': 'Lưu đồ thuật toán'});
-  const defs = svg('defs');
-  for (const [name, color] of [['muted', '#667991'], ['lit', '#c2abff']]) {
-    const marker = svg('marker', {id: `arrow-${name}`, markerWidth: 8, markerHeight: 8, refX: 6, refY: 4, orient: 'auto'});
-    marker.append(svg('path', {d: 'M1 1 6 4 1 7', fill: 'none', stroke: color, 'stroke-width': 1.5})); defs.append(marker);
+  render();
+}
+const codeRows = data.code.map((line, i) => {
+  const row = document.createElement("div");
+  const number = document.createElement("span");
+  number.className = "line-no";
+  number.setAttribute("aria-hidden", "true");
+  number.textContent = i + 1;
+  row.append(number, line || " ");
+  $("source").append(row);
+  return row;
+});
+$("solution").textContent = data.code.join("\n");
+
+function render() {
+  const frame = frames[index];
+  $("phase").textContent = frame.phase;
+  $("caption").textContent = frame.caption;
+  const condition = frame.condition;
+  $("condition").textContent = condition
+    ? condition.expression + " · " + (condition.result === null ? "Chưa kiểm tra" : condition.result ? "✓ Đúng" : "✕ Sai")
+    : "";
+  $("vars").replaceChildren();
+  for (const [name, value] of Object.entries(frame.variables)) {
+    const term = document.createElement("dt");
+    const detail = document.createElement("dd");
+    term.textContent = name;
+    detail.textContent = value;
+    $("vars").append(term, detail);
   }
-  diagram.append(defs);
-  const edgeElements = new Map();
-  for (const edge of lesson.flow.edges) {
-    const group = svg('g');
-    const path = svg('path', {d: edge.path, fill: 'none', stroke: '#667991', 'stroke-width': 1.5, 'marker-end': 'url(#arrow-muted)', class: 'flow-edge'}); group.append(path);
-    if (edge.label) {const label = svg('text', {x: edge.labelX, y: edge.labelY, class: 'edge-label'}); label.textContent = edge.label; group.append(label);}
-    diagram.append(group); edgeElements.set(edge.id, {group, path, transient: !!edge.transient});
-  }
-  const nodeElements = new Map();
-  for (const node of lesson.flow.nodes) {
-    const {x, y, w, h} = node, cx = x + w / 2, cy = y + h / 2;
-    const group = svg('g', {class: 'flow-node'});
-    const color = node.color || ({decision: '#f4c96b', io: '#72dfb4', process: '#7dbbff', terminator: '#ff8698'}[node.kind]);
-    let shape;
-    if (node.kind === 'decision') shape = svg('path', {d: `M${cx} ${y} ${x+w} ${cy} ${cx} ${y+h} ${x} ${cy}Z`});
-    else if (node.kind === 'io') shape = svg('path', {d: `M${x+14} ${y}H${x+w}L${x+w-14} ${y+h}H${x}Z`});
-    else shape = svg('rect', {x, y, width: w, height: h, rx: node.kind === 'terminator' ? h/2 : 7});
-    shape.setAttribute('fill', color + '20'); shape.setAttribute('stroke', color); shape.setAttribute('stroke-width', 1.4); group.append(shape);
-    if (node.title) {const title = svg('text', {x: cx, y: node.code ? cy - 5 : cy + 4, class: 'node-title'}); title.textContent = node.title; title.setAttribute('style', `fill:${color}`); group.append(title);}
-    if (node.code) {const code = svg('text', {x: cx, y: node.title ? cy + 16 : cy + 6, class: 'node-code'}); code.textContent = node.code; group.append(code);}
-    diagram.append(group); nodeElements.set(node.id, group);
-  }
-  $('flow').append(diagram);
-  function syntax(parent, source) {
-    const pattern = /"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\/\/.*$|\b(?:int|long|bool|char|double|float|auto|void|for|while|do|if|else|return|using|namespace|break|continue|const|false|true|nullptr)\b|\b\d+\b/g;
-    let last = 0;
-    for (const hit of source.matchAll(pattern)) {
-      if (hit.index > last) parent.append(document.createTextNode(source.slice(last, hit.index)));
-      const cls = /^["']|^\/\//.test(hit[0]) ? 'literal' : /^\d/.test(hit[0]) ? 'numeric' : 'keyword';
-      parent.append(el('span', cls, hit[0])); last = hit.index + hit[0].length;
+  $("history").replaceChildren(...frame.history.map(entry => {
+    const row = document.createElement("li");
+    row.textContent = entry.label + " · " + entry.text;
+    return row;
+  }));
+  $("output").textContent = frame.output || "Chưa có kết quả";
+  codeRows.forEach((line, i) => line.classList.toggle("running", frame.lines.includes(i + 1)));
+  const active = codeRows[frame.lines[0] - 1];
+  const source = $("source");
+  if (active && !$("s3").hidden) {
+    const top = active.getBoundingClientRect().top - source.getBoundingClientRect().top + source.scrollTop;
+    if (top < source.scrollTop || top + active.offsetHeight > source.scrollTop + source.clientHeight) {
+      source.scrollTop = top - source.clientHeight / 3;
     }
-    parent.append(document.createTextNode(source.slice(last)));
   }
-  let lastFocus = null;
-  const reduced = () => !!globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-  function render(frame, meta) {
-    document.documentElement.style.setProperty('--step', frame.color || '#bfa5ff');
-    $('start').disabled = meta.busy || meta.finished;
-    $('progress').textContent = meta.finished ? 'Chương trình kết thúc' : meta.busy ? `Đang thực hiện lượt ${meta.nextSegment+1}/${meta.totalSegments}` : meta.nextSegment ? `Chờ lượt ${meta.nextSegment+1}/${meta.totalSegments}` : 'Sẵn sàng';
-    $('phase').textContent = frame.phase;
-    $('caption').textContent = frame.caption;
-    $('note').textContent = frame.note || (meta.finished ? 'Chương trình kết thúc' : meta.busy ? frame.phase : 'Nhấn Bắt đầu để thực hiện lượt tiếp theo.');
-    lineElements.forEach((row, index) => {
-      row.classList.toggle('active', frame.lines.includes(index+1));
-      const content = row.querySelector('code'); content.replaceChildren();
-      const text = lesson.code[index], focus = frame.focus;
-      if (focus && focus.line === index+1) {
-        const start = text.indexOf(focus.text); syntax(content, text.slice(0, start)); content.append(el('mark', 'focus', focus.text)); syntax(content, text.slice(start+focus.text.length));
-      } else syntax(content, text);
-    });
-    const target = frame.focus?.line || frame.lines[0];
-    if (target && target !== lastFocus) lineElements[target-1].scrollIntoView?.({block: 'nearest', behavior: reduced() ? 'instant' : 'smooth'});
-    lastFocus = target;
-    nodeElements.forEach((node, id) => {node.classList.toggle('active', frame.activeNodes.includes(id)); node.style.opacity = frame.phase === 'TRƯỚC KHI CHẠY' ? '.7' : '';});
-    edgeElements.forEach(({group, path, transient}, id) => {
-      const active = frame.activeEdges.includes(id); group.style.display = transient && !active ? 'none' : '';
-      path.classList.toggle('active', active); path.setAttribute('marker-end', `url(#arrow-${active ? 'lit' : 'muted'})`);
-    });
-    $('variables').replaceChildren();
-    for (const [name, value] of Object.entries(frame.variables)) {const box = el('div', 'variable'); box.append(el('span', '', name), el('strong', '', value === null ? '—' : value)); $('variables').append(box);}
-    $('variables').hidden = Object.keys(frame.variables).length === 0;
-    $('condition-expression').parentElement.hidden = !frame.condition;
-    if (frame.condition) {
-      $('condition-label').textContent = frame.condition.label || 'Điều kiện';
-      $('condition-expression').textContent = frame.condition.expression;
-      const result = frame.condition.result;
-      $('condition-result').textContent = result === null ? (frame.condition.pending || 'Chưa kiểm tra') : result ? '✓ ĐÚNG' : '✕ SAI';
-      $('condition-result').className = 'result ' + (result === null ? 'pending' : result ? 'true' : 'false');
-    }
-    const before = new Map([...$('arrays').querySelectorAll('[data-key]')].map(node => [node.dataset.key, node.getBoundingClientRect()]));
-    $('arrays').replaceChildren();
-    for (const array of frame.arrays) {
-      const section = el('section', 'array-section'); const heading = el('div', 'array-heading'); heading.append(el('strong', '', array.name), el('span', '', array.note || '')); section.append(heading);
-      const grid = el('div', 'array-grid' + (array.compact ? ' compact' : '')); grid.style.setProperty('--columns', array.columns || Math.min(array.values.length, 5));
-      array.values.forEach((value, index) => {
-        const actual = (array.startIndex || 0) + index;
-        const cell = el('div', 'array-cell'); cell.classList.toggle('current', (array.active || []).includes(actual)); cell.classList.toggle('changed', (array.changed || []).includes(actual));
-        const number = el('strong', 'array-value', value === null ? '?' : value); if (array.ids) number.dataset.key = `${array.name}:${array.ids[index]}`;
-        cell.append(el('span', 'array-index', `${array.name}[${actual}]`), number); grid.append(cell);
-      });
-      section.append(grid); $('arrays').append(section);
-    }
-    if (frame.animateArrays && !reduced()) for (const node of $('arrays').querySelectorAll('[data-key]')) {
-      const old = before.get(node.dataset.key), now = node.getBoundingClientRect();
-      if (old && typeof node.animate === 'function') node.animate([{transform: `translate(${old.left-now.left}px,${old.top-now.top}px)`},{transform: 'translate(0,0)'}], {duration: Math.min(frame.duration || 1600, 1600), easing: 'cubic-bezier(.4,0,.2,1)'});
-    }
-    $('history').replaceChildren();
-    frame.history.forEach(row => {const item = el('li'); item.append(el('span', 'history-label', row.label), el('span', 'history-text', row.text || 'Chưa thực hiện'), el('span', 'history-status', row.status || '')); $('history').append(item);});
-    $('history-title').hidden = frame.history.length === 0; $('history').hidden = frame.history.length === 0;
-    $('output').textContent = frame.output; $('output').classList.toggle('multiline', frame.output.includes('\n') || frame.output.length > 32);
-    $('output-placeholder').hidden = frame.output.length > 0;
-    $('output-status').textContent = meta.finished ? 'Hoàn tất ✓' : frame.output ? 'Đã có kết quả' : 'Chờ lệnh xuất';
+  const disabled = [index === 0, index === frames.length - 1, timer !== null || index === frames.length - 1, timer === null];
+  controls.forEach((id, i) => { $(id).disabled = disabled[i]; });
+}
+function advance() {
+  index = Math.min(index + 1, frames.length - 1);
+  if (index === frames.length - 1) pause();
+  render();
+}
+$("step-next").onclick = () => { pause(); advance(); };
+$("step-back").onclick = () => { pause(); index = Math.max(0, index - 1); render(); };
+$("play").onclick = () => {
+  if (timer !== null || index === frames.length - 1) return;
+  timer = setInterval(advance, 850);
+  render();
+};
+$("pause").onclick = () => { pause(); render(); };
+$("reset").onclick = () => { pause(); index = 0; render(); };
+$("predict").onsubmit = event => {
+  event.preventDefault();
+  $("guess-result").textContent = Number($("guess").value) === 20
+    ? "Đúng. Riêng đợt 2 nhận 20 kg."
+    : "Thử tính tổng khối lượng sau mỗi đợt rồi lấy hiệu.";
+};
+
+function solve(input) {
+  const lines = input.trim().split(/\r?\n/).map(line => line.trim());
+  if (!/^\d{1,6}$/.test(lines[0])) throw new Error("Dòng đầu phải chứa số nguyên N.");
+  const n = Number(lines[0]);
+  if (n < 1 || n > 100000 || lines.length !== n + 1) {
+    throw new Error("Cần N từ 1 đến 100000 và đúng N dòng dữ liệu tiếp theo.");
   }
-  const player = createPlayer(lesson, {onFrame: render});
-  $('start').addEventListener('click', () => player.run().catch(error => {$('note').textContent = 'Lỗi mô phỏng: ' + error.message;}));
-  $('reset').addEventListener('click', () => player.reset());
-  player.start();
-})();
+  let previousCount = 0n;
+  let previousTotal = 0n;
+  const output = [];
+  for (let i = 1; i <= n; ++i) {
+    const pair = lines[i].match(/^(\d{1,10})\s+(\d{1,10})$/);
+    if (!pair) throw new Error("Đợt " + i + " cần đúng hai số nguyên C và W.");
+    const count = BigInt(pair[1]);
+    const average = BigInt(pair[2]);
+    if (count <= previousCount || count > 1000000000n || average < 1n || average > 1000000000n) {
+      throw new Error("Đợt " + i + " phải có C tăng và C, W trong khoảng 1 đến 10⁹.");
+    }
+    const total = count * average;
+    if (total <= previousTotal) throw new Error("Khối lượng riêng đợt " + i + " phải dương.");
+    output.push(total - previousTotal);
+    previousCount = count;
+    previousTotal = total;
+  }
+  return output.join(" ");
+}
+$("test-form").onsubmit = event => {
+  event.preventDefault();
+  try {
+    $("test-result").textContent = solve($("test-input").value);
+  } catch (error) {
+    $("test-result").textContent = error.message;
+  }
+};
+show(0);
 </script></body></html>
